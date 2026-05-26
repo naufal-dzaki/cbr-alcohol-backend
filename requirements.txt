@@ -1,0 +1,16 @@
+# Web Framework & Server
+fastapi[all]
+uvicorn
+
+# Machine Learning & Data Processing
+numpy
+pandas
+scikit-learn
+imbalanced-learn
+
+# Database ORM & Driver
+sqlalchemy
+pymysql
+alembic
+
+python-dotenv
