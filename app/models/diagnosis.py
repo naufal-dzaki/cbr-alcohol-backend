@@ -15,7 +15,6 @@ class Diagnosis(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     
-    # Input fitur dari User (disimpan dalam bentuk raw/normalisasi tergantung kebutuhan)
     sex = Column(Integer, nullable=False)
     address = Column(Integer, nullable=False)
     pstatus = Column(Integer, nullable=False)
@@ -27,7 +26,6 @@ class Diagnosis(Base):
     freetime = Column(Float, nullable=False)
     goout = Column(Float, nullable=False)
 
-    # Hasil Sistem
     k_used = Column(Integer, nullable=False)
     max_similarity = Column(Float, nullable=False)
     predicted_label = Column(Enum(LabelEnum), nullable=False)
@@ -42,7 +40,7 @@ class DiagnosisNeighbor(Base):
     diagnosis_id = Column(Integer, ForeignKey("diagnoses.id", ondelete="CASCADE"), nullable=False)
     case_base_id = Column(Integer, ForeignKey("case_base.id", ondelete="CASCADE"), nullable=False)
     similarity_score = Column(Float, nullable=False)
-    rank = Column(Integer, nullable=False) # Peringkat neighbor (1, 2, 3...)
+    rank = Column(Integer, nullable=False) 
 
 class ReviseLog(Base):
     __tablename__ = "revise_logs"
