@@ -14,3 +14,9 @@ pymysql
 alembic
 
 python-dotenv
+
+# auth
+pyjwt
+passlib[bcrypt]
+bcrypt
+python-multipart
