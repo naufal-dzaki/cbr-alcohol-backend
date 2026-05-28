@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field
 
+
 class DiagnosisInput(BaseModel):
     sex: str = Field(..., description="'F' atau 'M'")
     address: str = Field(..., description="'U' atau 'R'")
@@ -14,4 +15,4 @@ class DiagnosisInput(BaseModel):
 
 class ReviseAction(BaseModel):
     action: str = Field(..., description="'APPROVE', 'REVISE', atau 'REJECT'")
-    new_label: str = Field(None, description="Wajib diisi jika action = 'REVISE'")
+    new_label: str | None = Field(default=None, description="Wajib diisi jika action = 'REVISE'")

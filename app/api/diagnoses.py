@@ -17,19 +17,20 @@ def create_diagnosis(payload: DiagnosisInput, db: Session = Depends(get_db)):
         result = run_cbr_diagnosis(db, payload.dict())
         encoded = result["encoded_data"]
 
-        # Simpan Kasus Baru (PENDING)
         new_diag = Diagnosis(
-            sex=encoded['sex'], address=encoded['address'], pstatus=encoded['pstatus'],
+            sex=encoded['sex'], 
+            address=encoded['address'], 
+            pstatus=encoded['pstatus'],
             romantic=encoded['romantic'],
-            famrel=normalize_value(payload.famrel, 'famrel'),
-            studytime=normalize_value(payload.studytime, 'studytime'),
-            failures=normalize_value(payload.failures, 'failures'),
-            absences=normalize_value(payload.absences, 'absences'),
-            freetime=normalize_value(payload.freetime, 'freetime'),
-            goout=normalize_value(payload.goout, 'goout'),
+            famrel=encoded['famrel'],
+            studytime=encoded['studytime'],
+            failures=encoded['failures'],
+            absences=encoded['absences'],
+            freetime=encoded['freetime'],
+            goout=encoded['goout'],
             k_used=result['k_used'],
             max_similarity=result['max_similarity'],
-            predicted_label=result['predicted_label']
+            predicted_label=result['predicted_label'] 
         )
         db.add(new_diag)
         db.flush() 
