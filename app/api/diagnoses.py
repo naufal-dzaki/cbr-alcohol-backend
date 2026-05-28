@@ -22,18 +22,20 @@ def create_diagnosis(payload: DiagnosisInput, db: Session = Depends(get_db)):
             address=encoded['address'], 
             pstatus=encoded['pstatus'],
             romantic=encoded['romantic'],
-            famrel=encoded['famrel'],
-            studytime=encoded['studytime'],
-            failures=encoded['failures'],
-            absences=encoded['absences'],
-            freetime=encoded['freetime'],
-            goout=encoded['goout'],
+            
+            famrel=payload.famrel,
+            studytime=payload.studytime,
+            failures=payload.failures,
+            absences=payload.absences,
+            freetime=payload.freetime,
+            goout=payload.goout,
+            
             k_used=result['k_used'],
             max_similarity=result['max_similarity'],
             predicted_label=result['predicted_label'] 
         )
         db.add(new_diag)
-        db.flush() 
+        db.flush()
 
         for n in result['neighbors']:
             neighbor_record = DiagnosisNeighbor(
