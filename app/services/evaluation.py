@@ -28,33 +28,28 @@ def run_evaluation_pipeline(db: Session) -> list:
 
     # Skenario pengujian sesuai konsep
     test_sizes = {"80:20": 0.2, "60:40": 0.4}
-    k_values = [2, 3, 4, 5]
+    
+    k_values = [2, 3, 4, 5, 6, 7, 8, 9]
     
     results = []
     labels_order = ['Normal', 'Waspada', 'Bahaya']
 
-    # 3. Looping skenario evaluasi
     for split_name, test_size in test_sizes.items():
-        # Memisahkan data latih dan data uji
         X_train, X_test, y_train, y_test = train_test_split(
             X, y, test_size=test_size, random_state=42, stratify=y
         )
 
         for k in k_values:
-            # Setup KNN menggunakan Cosine Similarity
             knn = KNeighborsClassifier(n_neighbors=k, metric='cosine')
             knn.fit(X_train, y_train)
             
-            # Prediksi data uji
             y_pred = knn.predict(X_test)
 
-            # Perhitungan metrik evaluasi
             acc = accuracy_score(y_test, y_pred)
             prec = precision_score(y_test, y_pred, average='weighted', zero_division=0)
             rec = recall_score(y_test, y_pred, average='weighted', zero_division=0)
             f1 = f1_score(y_test, y_pred, average='weighted', zero_division=0)
             
-            # Confusion matrix
             cm = confusion_matrix(y_test, y_pred, labels=labels_order).tolist()
 
             results.append({
