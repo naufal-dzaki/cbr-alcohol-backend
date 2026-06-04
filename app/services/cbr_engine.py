@@ -160,11 +160,38 @@ def run_cbr_diagnosis(db: Session, raw_input: dict) -> dict:
         })
 
         neighbor_labels.append(case_labels[idx])
-
-    # 8. Voting
-    predicted_label = Counter(
-        neighbor_labels
-    ).most_common(1)[0][0]
+    
+    # Hitung jumlah kemunculan tiap label di Top-K
+    label_counts = Counter(neighbor_labels)
+    
+    # Cari jumlah voting terbanyak (suara mayoritas)
+    max_votes = max(label_counts.values())
+    
+    # Kumpulkan label apa saja yang mendapat voting terbanyak (bisa 1 atau lebih)
+    tied_labels = [label for label, count in label_counts.items() if count == max_votes]
+    
+    # Cek apakah terjadi TIE
+    if len(tied_labels) == 1:
+        # Jika HANYA ADA 1 pemenang (TIDAK TIE), langsung tetapkan sebagai hasil
+        predicted_label = tied_labels[0]
+    else:
+        # JIKA TERJADI TIE, hitung rata-rata similarity dari masing-masing label yang seri
+        best_label = None
+        best_avg_sim = -1.0
+        
+        for label in tied_labels:
+            # Ambil semua nilai similarity khusus untuk label ini yang masuk di Top-K
+            sims = [n["similarity"] for n in neighbors if n["label"] == label]
+            
+            # Hitung rata-rata similarity
+            avg_sim = sum(sims) / len(sims)
+            
+            # Bandingkan dan cari label dengan rata-rata similarity terbesar
+            if avg_sim > best_avg_sim:
+                best_avg_sim = avg_sim
+                best_label = label
+                
+        predicted_label = best_label
 
     full_processed_data = {
         'sex': encoded['sex'],
